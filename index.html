@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Remote Job Guide: Junior Web Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e3a8a', // blue-900
+                        secondary: '#3b82f6', // blue-500
+                        accent: '#10b981', // emerald-500
+                        background: '#f8fafc', // slate-50
+                        surface: '#ffffff',
+                        textMain: '#334155', // slate-700
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        /* Chart Container Requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Custom Scrollbar for modern look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .nav-active {
+            background-color: #e0e7ff;
+            color: #1e3a8a;
+            border-left: 4px solid #3b82f6;
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden bg-background">
+
+    <!-- Chosen Palette: Slate Backgrounds, Navy Blue Primary, Emerald Accent for positive data -->
+    <!-- Application Structure Plan: The SPA uses a modern Dashboard layout with a left sidebar navigation and a main content area. This structure allows users to logically explore different facets of the report without being overwhelmed by a single long scroll. Sections are divided into 'Overview & Data' (for charts and high-level stats), 'Company Database' (interactive list), 'Skills & Portfolio' (actionable requirements), and 'BD Context & Tips' (localized advice). This task-oriented architecture makes the extensive report highly navigable. -->
+    <!-- Visualization & Content Choices:
+         1. Salary Data -> Compare/Inform -> Bar Chart (Chart.js) -> Hover tooltips -> Shows clearly the range from Low to High.
+         2. Skills Demand -> Compare -> Doughnut Chart (Chart.js) -> Hover tooltips -> Visually represents market share of skills.
+         3. Company List -> Organize -> Interactive Grid Cards -> Filterable via JS -> Easy scanning of potential employers.
+         4. NO SVG/Mermaid -> Confirmed. Using Unicode icons (📊, 🏢, etc.) and Tailwind CSS shapes. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 bg-surface shadow-lg h-full flex flex-col transition-all duration-300">
+        <div class="p-6 border-b border-gray-200">
+            <h1 class="text-2xl font-bold text-primary tracking-tight">TechCareer<span class="text-secondary">26</span></h1>
+            <p class="text-xs text-gray-500 mt-1">Junior Remote Job Guide</p>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li>
+                    <button onclick="switchTab('overview')" id="tab-overview" class="w-full text-left px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-primary transition-colors flex items-center nav-active">
+                        <span class="mr-3 text-xl">📊</span> মার্কেট ওভারভিউ
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('companies')" id="tab-companies" class="w-full text-left px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-primary transition-colors flex items-center">
+                        <span class="mr-3 text-xl">🏢</span> কোম্পানি ডেটাবেস
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('skills')" id="tab-skills" class="w-full text-left px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-primary transition-colors flex items-center">
+                        <span class="mr-3 text-xl">💻</span> স্কিল ও পোর্টফোলিও
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('tips')" id="tab-tips" class="w-full text-left px-6 py-3 text-gray-600 hover:bg-gray-50 hover:text-primary transition-colors flex items-center">
+                        <span class="mr-3 text-xl">💡</span> জব হান্টিং ও টিপস
+                    </button>
+                </li>
+            </ul>
+        </nav>
+        <div class="p-4 border-t border-gray-200 text-xs text-center text-gray-400">
+            Report for Bangladesh Context <br> Year: 2026
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto p-8">
+
+        <!-- SECTION 1: Overview -->
+        <section id="sec-overview" class="block animate-fade-in">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-primary mb-2">২০২৬ গ্লোবাল রিমোট জব মার্কেট ওভারভিউ</h2>
+                <p class="text-gray-600">এই বিভাগে ২০২৬ সালের জুনিয়র ওয়েব ডেভেলপারদের স্যালারি রেঞ্জ এবং স্কিল ডিমান্ডের তুলনামূলক পরিসংখ্যান দেওয়া হয়েছে। চার্টগুলোতে হোভার করে বিস্তারিত জানুন।</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Salary Chart -->
+                <div class="bg-surface p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-4 text-center">মাসিক রিমোট স্যালারি রেঞ্জ (USD)</h3>
+                    <div class="chart-container">
+                        <canvas id="salaryChart"></canvas>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4 text-center">উৎস: গ্লোবাল টেক হায়ারিং ট্রেন্ডস ২০২৬। (বছরে $১২,০০০ থেকে $৬০,০০০+ পর্যন্ত হতে পারে)</p>
+                </div>
+
+                <!-- Skills Chart -->
+                <div class="bg-surface p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-4 text-center">সবচেয়ে ডিমান্ডিং স্কিলসমূহ</h3>
+                    <div class="chart-container">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-4 text-center">React এবং Next.js এর সাথে TypeScript এর চাহিদা ২০২৬ সালে সর্বোচ্চ।</p>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-blue-50 border-l-4 border-secondary p-6 rounded-r-xl">
+                <h3 class="text-lg font-bold text-primary mb-2">💡 এক্সিকিউটিভ সামারি</h3>
+                <p class="text-gray-700 leading-relaxed">
+                    ২০২৬ সালে রিমোট জবের মার্কেট অনেক বেশি কম্পিটিটিভ হলেও সুযোগ প্রচুর। শুধুমাত্র HTML/CSS এর যুগ শেষ। বর্তমানে কোম্পানিগুলো এমন জুনিয়রদের খুঁজছে যারা <strong>React, Next.js, এবং TypeScript</strong> দিয়ে ফুল-স্ট্যাক লাইক অ্যাপ্লিকেশন তৈরি করতে পারে। এশিয়া থেকে হায়ারিং রেট বেড়েছে, তবে কমিউনিকেশন স্কিল এবং প্রোডাকশন-রেডি পোর্টফোলিও এখন প্রধান সিলেকশন ক্রাইটেরিয়া।
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Companies Database -->
+        <section id="sec-companies" class="hidden animate-fade-in">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-primary mb-2">রিমোট-ফ্রেন্ডলি কোম্পানি সমূহ</h2>
+                <p class="text-gray-600">যেসব কোম্পানি বিশ্বব্যাপী রিমোট জব দেয় এবং ফ্রেশার/জুনিয়র নিয়োগে আগ্রহী তাদের একটি তালিকা। নিচের সার্চ বক্স ব্যবহার করে ফিল্টার করতে পারেন।</p>
+            </div>
+
+            <!-- Filter/Search -->
+            <div class="mb-6 flex flex-col md:flex-row gap-4 justify-between items-center bg-surface p-4 rounded-xl shadow-sm border border-gray-100">
+                <div class="w-full md:w-1/2">
+                    <input type="text" id="companySearch" placeholder="কোম্পানির নাম বা স্কিল লিখে খুঁজুন..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary transition-shadow" onkeyup="filterCompanies()">
+                </div>
+                <div class="text-sm text-gray-500">
+                    মোট কোম্পানি: <span id="companyCount" class="font-bold text-primary">0</span>
+                </div>
+            </div>
+
+            <!-- Companies Grid -->
+            <div id="companiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 3: Skills & Portfolio -->
+        <section id="sec-skills" class="hidden animate-fade-in">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-primary mb-2">প্রয়োজনীয় স্কিল এবং পোর্টফোলিও গাইডলাইন</h2>
+                <p class="text-gray-600">জুনিয়র থেকে রিমোট জব পেতে হলে কেবল বেসিক জানলেই হবে না, প্রজেক্ট এবং এক্সট্রা স্কিল দিয়ে নিজেকে আলাদা করতে হবে।</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Core & Extra Skills -->
+                <div class="bg-surface p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4">🔧 ২০২৬ এর আবশ্যিক ও এক্সট্রা স্কিল</h3>
+
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-primary mb-1">প্রাইমারি স্ট্যাক (Must Have)</h4>
+                            <ul class="list-disc list-inside text-gray-600 space-y-1 ml-2">
+                                <li>HTML5, CSS3, <strong>Tailwind CSS</strong> (অ্যাডভান্সড লেআউট)</li>
+                                <li>JavaScript (ES6+, DOM, Fetch API, Async/Await)</li>
+                                <li><strong>React 19+</strong> (Hooks, Context, Performance)</li>
+                                <li><strong>Next.js 15+</strong> (App Router, SSR, SSG)</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-accent mb-1">গেম-চেঞ্জার এক্সট্রা স্কিল (Stand Out)</h4>
+                            <ul class="list-disc list-inside text-gray-600 space-y-1 ml-2">
+                                <li><strong>TypeScript</strong> (বর্তমানে সবচেয়ে বেশি ডিমান্ড)</li>
+                                <li>State Management (Zustand / Redux Toolkit)</li>
+                                <li>Version Control (Git, GitHub Actions/CI-CD বেসিক)</li>
+                                <li>API Integration (REST, GraphQL বেসিক)</li>
+                                <li>Testing (Jest / React Testing Library)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Checklist -->
+                <div class="bg-surface p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold text-gray-800 border-b pb-2 mb-4">📁 পোর্টফোলিও কেমন হওয়া উচিত?</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2">✔️</span>
+                            <span class="text-gray-700"><strong>লাইভ প্রজেক্ট:</strong> Vercel বা Netlify-তে প্রজেক্ট লাইভ থাকতে হবে। শুধু গিটহাব লিঙ্ক দিলে হবে না।</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2">✔️</span>
+                            <span class="text-gray-700"><strong>কমপ্লেক্স প্রজেক্ট:</strong> ২-৩টি ফুল-স্ট্যাক টাইপ প্রজেক্ট। যেমন- ই-কমার্স কার্ট, ড্যাশবোর্ড উইথ চার্ট, অথেনটিকেশন (NextAuth/Firebase) সহ অ্যাপ।</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2">✔️</span>
+                            <span class="text-gray-700"><strong>কোড কোয়ালিটি:</strong> গিটহাবে ক্লিন কোড, প্রপার ফোল্ডার স্ট্রাকচার এবং সুন্দর README.md ফাইল থাকতে হবে।</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2">✔️</span>
+                            <span class="text-gray-700"><strong>পারফরম্যান্স:</strong> Lighthouse স্কোর ভালো হতে হবে। Responsive ডিজাইন ১০০% নির্ভুল হতে হবে।</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Tips & BD Context -->
+        <section id="sec-tips" class="hidden animate-fade-in">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-primary mb-2">জব হান্টিং, বাংলাদেশ প্রেক্ষিত এবং সিভি টিপস</h2>
+                <p class="text-gray-600">কোথায় জব খুঁজবেন এবং বাংলাদেশ থেকে অ্যাপ্লাই করার ক্ষেত্রে কী কী মাথায় রাখতে হবে তার বিস্তারিত।</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Platforms -->
+                <div class="bg-surface p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="text-3xl mb-3">🌍</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">কোথায় জব খুঁজবেন?</h3>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2">
+                        <li><strong>Wellfound (AngelList):</strong> স্টার্টআপের জন্য সেরা।</li>
+                        <li><strong>LinkedIn:</strong> 'Remote' ফিল্টার ব্যবহার করে।</li>
+                        <li><strong>Remote.co / WeWorkRemotely:</strong> ডেডিকেটেড রিমোট বোর্ড।</li>
+                        <li><strong>Otta:</strong> আধুনিক টেক জব প্লাটফর্ম।</li>
+                        <li><strong>Upwork / Fiverr:</strong> লং-টার্ম কন্ট্রাক্ট ক্লায়েন্ট।</li>
+                    </ul>
+                </div>
+
+                <!-- BD Context -->
+                <div class="bg-surface p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="text-3xl mb-3">🇧🇩</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">বাংলাদেশের Limitation ও সমাধান</h3>
+                    <ul class="text-gray-600 space-y-3">
+                        <li><strong class="text-red-500">সমস্যা:</strong> টাইমজোন (US/EST এর সাথে রাত-দিন পার্থক্য)। <br><strong class="text-green-600">সমাধান:</strong> Asynchronous communication এ অভ্যস্ত হওয়া এবং ওভারল্যাপিং ৩-৪ ঘণ্টা কাজ করতে রাজি থাকা।</li>
+                        <li><strong class="text-red-500">সমস্যা:</strong> পেমেন্ট (PayPal নেই)। <br><strong class="text-green-600">সমাধান:</strong> Payoneer, Wise, বা Deel এর মাধ্যমে স্যালারি নেওয়ার ব্যবস্থা করা (কোম্পানিকে আগে জানানো)।</li>
+                        <li><strong class="text-red-500">সমস্যা:</strong> স্পোকেন ইংলিশ। <br><strong class="text-green-600">সমাধান:</strong> নিয়মিত মক ইন্টারভিউ প্র্যাকটিস।</li>
+                    </ul>
+                </div>
+
+                <!-- CV Optimization -->
+                <div class="bg-surface p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div class="text-3xl mb-3">📄</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">সিভি (CV) অপটিমাইজেশন</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li><strong>১ পেইজ:</strong> জুনিয়রদের সিভি অবশ্যই ১ পেইজের হতে হবে।</li>
+                        <li><strong>ইমপ্যাক্ট ওরিয়েন্টেড:</strong> "Created a button" না লিখে "Improved load time by 20% using Next.js Image optimization" লিখুন।</li>
+                        <li><strong>ATS Friendly:</strong> কোনো ফ্যান্সি ডিজাইন নয়। প্লেইন টেক্সট, সুন্দর টাইপোগ্রাফি (Novoresume বা Flowcv ব্যবহার করুন)।</li>
+                        <li><strong>লিঙ্কস:</strong> গিটহাব, পোর্টফোলিও ওয়েবসাইট এবং লিংকডইন এর ক্লিকেবল লিঙ্ক থাকতে হবে।</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data Storage: Company Database
+        const companiesData = [
+            { name: "Automattic", website: "automattic.com", country: "USA (Global)", type: "Full Remote", junior: "Yes (Periodically)", skills: "React, JavaScript, PHP", salary: "$2,000 - $4,000 / mo" },
+            { name: "Vercel", website: "vercel.com", country: "USA", type: "Full Remote", junior: "Rarely (Needs strong open-source)", skills: "Next.js, React, TypeScript", salary: "$4,000 - $6,000 / mo" },
+            { name: "GitLab", website: "about.gitlab.com", country: "Global", type: "Full Remote", junior: "Yes", skills: "Vue.js (Shifting to React), Tailwind", salary: "$3,000 - $5,000 / mo" },
+            { name: "Turing", website: "turing.com", country: "USA", type: "Full Remote", junior: "Yes (After passing tests)", skills: "React, Next.js, Node.js", salary: "$1,500 - $3,000 / mo" },
+            { name: "Canonical", website: "canonical.com", country: "UK", type: "Full Remote", junior: "Yes", skills: "React, Vanilla JS, CSS", salary: "$2,500 - $4,500 / mo" },
+            { name: "Clevertech", website: "clevertech.biz", country: "USA", type: "Full Remote", junior: "Mid-Junior", skills: "React, TypeScript, Redux", salary: "$2,000 - $3,500 / mo" },
+            { name: "BairesDev", website: "bairesdev.com", country: "LATAM/USA", type: "Full Remote", junior: "Yes", skills: "React, Next.js", salary: "$1,200 - $2,500 / mo" },
+            { name: "10up", website: "10up.com", country: "USA", type: "Full Remote", junior: "Yes", skills: "React, Tailwind, WordPress headless", salary: "$2,000 - $4,000 / mo" },
+            { name: "Toptal", website: "toptal.com", country: "Global", type: "Full Remote (Freelance)", junior: "Strong Juniors", skills: "React, Next.js, TypeScript", salary: "$20 - $40 / hour" },
+            { name: "Doist", website: "doist.com", country: "Global", type: "Full Remote", junior: "Rarely", skills: "React, Tailwind, State Management", salary: "$3,500 - $5,000 / mo" }
+        ];
+
+        // State Management
+        let chartsInitialized = false;
+
+        // Navigation Logic
+        function switchTab(tabId) {
+            // Hide all sections
+            const sections = ['sec-overview', 'sec-companies', 'sec-skills', 'sec-tips'];
+            sections.forEach(id => {
+                document.getElementById(id).style.display = 'none';
+            });
+
+            // Remove active class from all tabs
+            const tabs = ['tab-overview', 'tab-companies', 'tab-skills', 'tab-tips'];
+            tabs.forEach(id => {
+                document.getElementById(id).classList.remove('nav-active');
+            });
+
+            // Show selected section and activate tab
+            document.getElementById('sec-' + tabId).style.display = 'block';
+            document.getElementById('tab-' + tabId).classList.add('nav-active');
+
+            // Initialize charts only when overview is clicked (or on load)
+            if (tabId === 'overview' && !chartsInitialized) {
+                initCharts();
+            }
+        }
+
+        // Render Companies
+        function renderCompanies(data) {
+            const grid = document.getElementById('companiesGrid');
+            grid.innerHTML = ''; // Clear existing
+
+            document.getElementById('companyCount').innerText = data.length;
+
+            if (data.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-gray-500">কোনো কোম্পানি পাওয়া যায়নি।</div>`;
+                return;
+            }
+
+            data.forEach(company => {
+                const card = document.createElement('div');
+                card.className = "bg-surface p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow flex flex-col";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="text-xl font-bold text-primary">${company.name}</h3>
+                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded font-semibold">${company.country}</span>
+                    </div>
+                    <div class="text-sm text-gray-600 space-y-2 mb-4 flex-1">
+                        <p><strong>🌐 ওয়েবসাইট:</strong> <a href="https://${company.website}" target="_blank" class="text-secondary hover:underline">${company.website}</a></p>
+                        <p><strong>📍 টাইপ:</strong> ${company.type}</p>
+                        <p><strong>👶 জুনিয়র নিয়োগ:</strong> <span class="${company.junior.includes('Yes') ? 'text-green-600 font-medium' : 'text-orange-500 font-medium'}">${company.junior}</span></p>
+                        <p><strong>🛠 স্কিল:</strong> ${company.skills}</p>
+                    </div>
+                    <div class="mt-auto border-t pt-3">
+                        <p class="text-sm"><strong>💰 স্যালারি:</strong> <span class="text-accent font-bold">${company.salary}</span></p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Logic
+        function filterCompanies() {
+            const query = document.getElementById('companySearch').value.toLowerCase();
+            const filtered = companiesData.filter(company =>
+                company.name.toLowerCase().includes(query) ||
+                company.skills.toLowerCase().includes(query) ||
+                company.country.toLowerCase().includes(query)
+            );
+            renderCompanies(filtered);
+        }
+
+        // Chart.js Initialization
+        function initCharts() {
+            // Salary Bar Chart
+            const ctxSalary = document.getElementById('salaryChart').getContext('2d');
+            new Chart(ctxSalary, {
+                type: 'bar',
+                data: {
+                    labels: ['Low (Start/Asia Base)', 'Average (Global)', 'High (US/EU Base)'],
+                    datasets: [{
+                        label: 'মাসিক স্যালারি (USD)',
+                        data: [1000, 2500, 4500],
+                        backgroundColor: [
+                            'rgba(59, 130, 246, 0.6)', // secondary
+                            'rgba(16, 185, 129, 0.6)', // accent
+                            'rgba(30, 58, 138, 0.6)'   // primary
+                        ],
+                        borderColor: [
+                            'rgba(59, 130, 246, 1)',
+                            'rgba(16, 185, 129, 1)',
+                            'rgba(30, 58, 138, 1)'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + ' USD/মাস';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'USD / Month' }
+                        }
+                    }
+                }
+            });
+
+            // Skills Doughnut Chart
+            const ctxSkills = document.getElementById('skillsChart').getContext('2d');
+            new Chart(ctxSkills, {
+                type: 'doughnut',
+                data: {
+                    labels: ['React', 'Next.js', 'TypeScript', 'Tailwind', 'Node.js (Basic)'],
+                    datasets: [{
+                        data: [35, 25, 20, 10, 10],
+                        backgroundColor: [
+                            '#61DAFB', // React color
+                            '#000000', // Next.js color
+                            '#3178C6', // TS color
+                            '#38B2AC', // Tailwind color
+                            '#8CC84B'  // Node color
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label + ': ' + context.parsed + '% Demand';
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+
+            chartsInitialized = true;
+        }
+
+        // Init App
+        window.onload = () => {
+            renderCompanies(companiesData);
+            initCharts();
+            // Initially show overview
+            switchTab('overview');
+        };
+    </script>
+</body>
+</html>
